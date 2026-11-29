@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MicroAlbert-Li · Studio NSI</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#P03">MICROALBERT<span>·LI</span></a>
+  <nav aria-label="Missions"><a href="#P03">P03 Fréquences</a><a href="#T04">T04 Attention</a></nav>
+  <label>Affichage <select id="theme"><option value="light">Clair</option><option value="dark">Sombre anthracite</option><option value="projection">Vidéoprojecteur</option></select></label>
+</header>
+<main>
+  <p><strong>Démonstration web.</strong> Explore les consignes, édite et exporte un brouillon Python et utilise les questions hors ligne. Pour obtenir un rapport réel, exécute le programme avec Python sur ton ordinateur, puis importe le JSON. GitHub Pages n’exécute ni Python ni Albert API.</p>
+  <section class="hero">
+    <div><p id="level"></p><h1 id="title"></h1><p id="brief"></p></div>
+  </section>
+  <div class="panels">
+    <section class="panel">
+      <h2>Atelier Python</h2>
+      <ol id="tasks"></ol>
+      <label for="draft">Brouillon local</label>
+      <textarea id="draft" spellcheck="false" rows="7"></textarea>
+      <button id="download">Exporter le programme .py</button>
+      <p>Exécute le programme dans ton espace Python local, puis importe le rapport.</p>
+      <pre id="command"></pre>
+      <label>Rapport d’exécution <input type="file" id="report" accept=".json,application/json"></label>
+    </section>
+    <section class="results">
+      <article class="panel"><h2>Résultat du moteur</h2><p id="status" role="status">Rapport attendu.</p><div id="output"></div><details id="details" hidden><summary>Trace complète</summary><pre id="trace"></pre></details></article>
+      <article class="panel tutor"><h2>MicroAlbert Socrate</h2><p id="mode">Secours hors ligne</p><p id="question" aria-live="polite">Quelle sortie prévois-tu avant le premier test ?</p><button id="hint">Une question</button><button id="blocked">Je suis bloqué</button><button id="solution">Demander le corrigé</button>
+        <details><summary>Importer une intervention Albert</summary><pre id="albert-command"></pre><label>Intervention JSON <input id="intervention" type="file" accept=".json,application/json"></label></details>
+      </article>
+    </section>
+  </div>
+</main>
+</body></html>
