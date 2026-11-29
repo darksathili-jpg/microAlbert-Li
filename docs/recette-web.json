@@ -12,5 +12,6 @@
   "themes_viewports_views": 30,
   "save_reload_export": true,
   "worker_probe": "DOM absent, localStorage absent, requête HTTP refusée",
+  "reference_and_student_labs": "vent : 33,33 % (référence), 50 % (mutant élève)",
   "chromium": "156.0.8078.79"
 }

@@ -1,0 +1,179 @@
+{
+  "chromium": "156.0.8078.79",
+  "chromium_reference": "144.0.7559.96",
+  "dpr": 1,
+  "seuil_bandeau_stable": 0.01,
+  "zone_stable": "40 px supérieurs du bandeau de navigation",
+  "zones_dynamiques": [
+    "statut de service",
+    "sélecteur Lab",
+    "tests et assertions",
+    "mode Socrate",
+    "action de transfert",
+    "pied de page"
+  ],
+  "resultats": [
+    {
+      "etat": "accueil-clair",
+      "source": "idle",
+      "reference_png": [
+        1440,
+        971
+      ],
+      "produit_png": [
+        1440,
+        971
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0004861111111111111,
+      "difference_image_entiere": 0.004157369264217874
+    },
+    {
+      "etat": "cours-clair",
+      "source": "idle",
+      "reference_png": [
+        1440,
+        903
+      ],
+      "produit_png": [
+        1440,
+        903
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0004861111111111111,
+      "difference_image_entiere": 0.004474283253353021
+    },
+    {
+      "etat": "lab-clair",
+      "source": "reference",
+      "reference_png": [
+        1440,
+        1045
+      ],
+      "produit_png": [
+        1440,
+        1045
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0004861111111111111,
+      "difference_image_entiere": 0.08404306220095693
+    },
+    {
+      "etat": "atelier-clair",
+      "source": "idle",
+      "reference_png": [
+        1440,
+        1152
+      ],
+      "produit_png": [
+        1440,
+        1079
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0004861111111111111,
+      "difference_image_entiere": null
+    },
+    {
+      "etat": "atelier-echec-clair",
+      "source": "fail",
+      "reference_png": [
+        1440,
+        1236
+      ],
+      "produit_png": [
+        1440,
+        1206
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0004861111111111111,
+      "difference_image_entiere": null
+    },
+    {
+      "etat": "atelier-sombre",
+      "source": "pass",
+      "reference_png": [
+        1440,
+        1236
+      ],
+      "produit_png": [
+        1440,
+        1149
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0005729166666666667,
+      "difference_image_entiere": null
+    },
+    {
+      "etat": "atelier-projecteur",
+      "source": "pass",
+      "reference_png": [
+        1440,
+        2014
+      ],
+      "produit_png": [
+        1440,
+        1922
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0005555555555555556,
+      "difference_image_entiere": null
+    },
+    {
+      "etat": "transfert-clair",
+      "source": "idle",
+      "reference_png": [
+        1440,
+        931
+      ],
+      "produit_png": [
+        1440,
+        931
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "difference_bandeau_stable": 0.0004861111111111111,
+      "difference_image_entiere": 0.012733470581214943
+    },
+    {
+      "etat": "accueil-mobile",
+      "source": "idle",
+      "reference_png": [
+        390,
+        1977
+      ],
+      "produit_png": [
+        390,
+        1977
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "difference_bandeau_stable": 0.0,
+      "difference_image_entiere": 0.0071436909069686
+    }
+  ]
+}

@@ -26,4 +26,11 @@ class BrowserRunner:
 
 def execute(message):
     job = json.loads(message)
-    return json.dumps(run(BrowserRunner(), **job), ensure_ascii=False, allow_nan=False)
+    mode = job.pop("mode", "student")
+    if mode not in ("reference", "student"):
+        raise ValueError("Compteur inconnu")
+    if mode == "reference":
+        job.update(source="from microalbert.p03_isolation import counts as frequences",
+                   assertions="", transfer=False)
+    return json.dumps({**run(BrowserRunner(), **job), "mode": mode},
+                      ensure_ascii=False, allow_nan=False)

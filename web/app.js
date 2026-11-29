@@ -3,12 +3,14 @@ const $ = id => document.getElementById(id);
 const views = ["accueil", "cours", "lab", "atelier", "transfert"];
 function route() {
   const name = location.hash.slice(1);
+  if (name === "main") return;
   const current = views.includes(name) ? name : "accueil";
   for (const view of views) $(view).hidden = view !== current;
   document.querySelectorAll("nav a").forEach(a => {
     if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 route();
@@ -23,6 +25,7 @@ function reset() {
   $("help").disabled = false;
   $("bars").replaceChildren();
   $("counts").textContent = "";
+  $("tokens").replaceChildren();
   $("formula").textContent = "";
   $("total").textContent = "—";
   $("distinct").textContent = "—";
@@ -30,20 +33,26 @@ function reset() {
   $("saved").textContent = "";
 }
 function source() { return $("code").value; }
-async function execute(transfer) {
+async function execute(transfer, fromLab = false) {
   if (busy) return;
   busy = true;
   reset();
   const current = revision;
   try {
     const corpus = JSON.parse($("corpus").value);
+    const mode = fromLab ? $("lab-mode").value : "student";
     $("console").textContent = "Exécution Python en cours…";
     const result = await executePython({source:source(), tokens:corpus,
-      alpha:Number($("alpha").value), assertions:$("assertions").value, transfer}, text => {
-      if (current === revision) $("console").textContent = text;
+      alpha:Number($("alpha").value), assertions:$("assertions").value, transfer, mode}, text => {
+      if (current === revision) $(fromLab ? "error" : "console").textContent = text;
     });
     if (current !== revision) return;
-    observation = result.observation; executionId = result.execution_id; history = [];
+    $("error").textContent = "";
+    if (result.mode === "student") {
+      if (!fromLab && !transfer) $("lab-mode").value = "student";
+      observation = result.observation; executionId = result.execution_id; history = [];
+    }
+    if (result.mode === "student") {
     $("help").disabled = false;
     $("console").textContent = result.error ? "Erreur Python : " + result.error :
       result.tests.map((ok, i) => (ok ? "✓ " : "✗ ") +
@@ -51,12 +60,19 @@ async function execute(transfer) {
       (observation === "PASS" ? "\nTests réussis. Justification à vérifier." : "\nCompare le résultat au contrat.");
     if (result.assertions_eleve) $("console").textContent += result.assertions_eleve === "PASS" ?
       "\nTes assertions passent." : "\nUne de tes assertions échoue.";
+    }
     if (transfer) {
       $("saved").textContent = result.error ? "Erreur Python : " + result.error :
         "Maxima calculés : " + result.maxima.join(", ") + ". Justifie les ex æquo.";
       return;
     }
-    if (result.error) return;
+    if (result.error) {
+      if (fromLab) $("error").textContent = "Erreur Python : " + result.error;
+      return;
+    }
+    $("tokens").replaceChildren(...corpus.map(token => {
+      const chip = document.createElement("span"); chip.textContent = JSON.stringify(token); return chip;
+    }));
     $("counts").textContent = JSON.stringify(result.effectifs, null, 2);
     $("total").textContent = transfer ? "5" : corpus.length;
     $("distinct").textContent = Object.keys(result.effectifs).length;
@@ -69,8 +85,9 @@ async function execute(transfer) {
       const value = document.createElement("b"); value.textContent = new Intl.NumberFormat("fr", {style:"percent",maximumFractionDigits:2}).format(p);
       track.append(fill); row.append(label, track, value); $("bars").append(row);
     }
-    $("formula").textContent = result.distribution ? "Distribution calculée par le moteur Python. Exécution " + result.execution_id :
-      "Distribution indisponible pour ce corpus ou ces effectifs.";
+    const origin = result.mode === "reference" ? "Python · compteur de référence" : "Python · programme élève";
+    $("formula").textContent = origin + (result.distribution ? " · Distribution calculée." :
+      " · Distribution indisponible pour ce corpus ou ces effectifs.");
   } catch (error) {
     if (current === revision) {
       reset();
@@ -81,12 +98,12 @@ async function execute(transfer) {
   } finally { busy = false; }
 }
 document.querySelectorAll(".run-python").forEach(button => button.onclick = () => execute(false));
-$("run-lab").onclick = () => execute(false);
+$("run-lab").onclick = () => execute(false, true);
 $("run-transfer").onclick = () => execute(true);
 $("code").addEventListener("input", () => {
   try { localStorage.setItem("microalbert-p03-code", source()); } catch {}
 });
-for (const name of ["code", "corpus", "alpha", "assertions"]) $(name).addEventListener("input", reset);
+for (const name of ["code", "corpus", "alpha", "assertions", "lab-mode"]) $(name).addEventListener("input", reset);
 $("theme").onchange = event => document.body.dataset.theme = event.target.value;
 $("add").onclick = () => {
   try { const tokens = JSON.parse($("corpus").value); tokens.push("mer"); $("corpus").value = JSON.stringify(tokens); reset(); }

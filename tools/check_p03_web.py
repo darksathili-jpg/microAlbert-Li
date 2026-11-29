@@ -14,7 +14,7 @@ def check(page):
     code, console = page.locator("#code"), page.locator("#console")
     def run(source, expected):
         code.fill(source)
-        page.locator(".run-python").click()
+        page.get_by_role("button", name="Lancer les tests").click()
         expect(console).to_contain_text(expected, timeout=56000)
     run("def frequences(t): raise NotImplementedError", "NotImplementedError")
     run("def frequences:", "SyntaxError")
@@ -38,10 +38,12 @@ def frequences(t):
     raise RuntimeError("Le réseau aurait dû être refusé")
 """
     run(probe, "Tests réussis")
+    page.get_by_text("Mes assertions Python").click()
     page.locator("#assertions").fill("assert frequences(['a','a']) == {'a': 2}")
     run(LOOP, "Tes assertions passent")
     page.evaluate("location.hash='lab'")
     expect(page.locator("#bars")).to_contain_text("33,33")
+    expect(page.locator("#formula")).to_contain_text("programme élève")
     page.evaluate("location.hash='atelier'")
     mutant = COUNTER + """
 original = frequences
@@ -55,6 +57,10 @@ def frequences(t):
     run(mutant, "Tests réussis")
     page.evaluate("location.hash='lab'")
     expect(page.locator("#bars .bar-row").filter(has_text="vent")).to_contain_text("50")
+    page.locator("#lab-mode").select_option("reference")
+    page.locator("#run-lab").click()
+    expect(page.locator("#formula")).to_contain_text("compteur de référence", timeout=56000)
+    expect(page.locator("#bars .bar-row").filter(has_text="vent")).to_contain_text("33,33")
     page.evaluate("location.hash='atelier'")
     run(LOOP, "Tes assertions passent")
     page.evaluate("location.hash='transfert'")
@@ -82,7 +88,8 @@ def frequences(t):
         "scenarios": ["incomplet", "syntaxe", "logique", "timeout et relance", "deux alternatives",
                       "mutation à somme constante", "transfert inédit"],
         "themes_viewports_views": 30, "save_reload_export": True,
-        "worker_probe": "DOM absent, localStorage absent, requête HTTP refusée"
+        "worker_probe": "DOM absent, localStorage absent, requête HTTP refusée",
+        "reference_and_student_labs": "vent : 33,33 % (référence), 50 % (mutant élève)"
     }
 
 
