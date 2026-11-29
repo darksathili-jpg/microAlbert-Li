@@ -27,13 +27,25 @@ def check(page):
     page.screenshot(path=str(OUT / "atelier-echec-clair.png"), full_page=True)
     page.locator("#code").fill(CORRECT)
     page.get_by_text("Aucun test exécuté sur cette version.").wait_for()
+    page.get_by_text("Mes assertions Python").click()
+    page.locator("#assertions").fill("assert frequences(['a', 'a']) == {'a': 2}")
     page.get_by_role("button", name="Lancer les tests").click()
     page.get_by_text("Tests réussis.", exact=False).wait_for()
+    page.get_by_text("Tes assertions passent.", exact=False).wait_for()
+    for theme in ("dark", "projector"):
+        page.locator("#theme").select_option(theme)
+        page.screenshot(path=str(OUT / f"atelier-{theme}.png"), full_page=True)
+    page.locator("#theme").select_option("light")
     page.evaluate("location.hash='lab'")
     page.get_by_text("33,33", exact=False).wait_for()
     page.evaluate("location.hash='transfert'")
     page.locator("#run-transfer").click()
     page.get_by_text("Maxima calculés", exact=False).wait_for()
+    page.evaluate("location.hash='lab'")
+    page.locator("#lab").wait_for()
+    assert not page.locator("#counts").inner_text()
+    page.evaluate("location.hash='transfert'")
+    page.locator("#transfert").wait_for()
     page.locator("#reflection").fill("Deux clés ont le même effectif.")
     page.locator("#save").click()
     page.reload()
@@ -59,7 +71,7 @@ def check(page):
             return original.convert("RGB").crop((0, 0, 1440, 55))
     diff = ImageChops.difference(band(REFERENCE/"maquettes/accueil-clair.png"),
                                band(OUT/"accueil-clair.png"))
-    ratio = sum(pixel != (0,0,0) for pixel in diff.getdata()) / (1440 * 55)
+    ratio = sum(pixel != (0,0,0) for pixel in diff.get_flattened_data()) / (1440 * 55)
     assert not errors, errors
     return {"viewport_theme_view_cases": combos, "javascript_errors": errors,
             "stable_header_pixel_difference": ratio, "target_max": .01,
